@@ -1,0 +1,102 @@
+{
+  "employees": [
+    {
+      "id": "EMP-2024-001",
+      "name": "Mekdes Abebe",
+      "email": "mekdes.a@winssas.et",
+      "department": "Human Resources",
+      "position": "Senior HR Officer",
+      "status": "Permanent",
+      "tin": "1029384756",
+      "initials": "MA",
+      "color": "blue"
+    },
+    {
+      "id": "EMP-2024-045",
+      "name": "Tewodros Kassahun",
+      "email": "tewodros.k@winssas.et",
+      "department": "Operations",
+      "position": "Logistics Manager",
+      "status": "Probation",
+      "tin": "9938475621",
+      "initials": "TK",
+      "color": "teal"
+    },
+    {
+      "id": "EMP-2023-892",
+      "name": "Sara Mohammed",
+      "email": "sara.m@winssas.et",
+      "department": "Finance",
+      "position": "Accounts Lead",
+      "status": "Permanent",
+      "tin": "5521473698",
+      "initials": "SM",
+      "color": "grape"
+    },
+    {
+      "id": "EMP-2024-112",
+      "name": "Yonas Isaac",
+      "email": "yonas.i@winssas.et",
+      "department": "IT Systems",
+      "position": "Frontend Developer",
+      "status": "Contract",
+      "tin": "0012548763",
+      "initials": "YI",
+      "color": "orange"
+    },
+    {
+      "id": "EMP-2022-334",
+      "name": "Zewdu Tadesse",
+      "email": "zewdu.t@winssas.et",
+      "department": "Logistics",
+      "position": "Warehouse Lead",
+      "status": "Permanent",
+      "tin": "4492837465",
+      "initials": "ZT",
+      "color": "indigo"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "REQ-2024-042",
+      "title": "Senior Java Developer",
+      "department": "IT Engineering",
+      "location": "Addis Ababa, ET",
+      "status": "Open",
+      "applicants": 142,
+      "newApplicants": 12,
+      "datePosted": "Oct 12, 2023"
+    },
+    {
+      "id": "REQ-2024-045",
+      "title": "HR Business Partner",
+      "department": "Human Resources",
+      "location": "Remote",
+      "status": "Draft",
+      "applicants": 0,
+      "newApplicants": 0,
+      "datePosted": "Oct 20, 2023"
+    },
+    {
+      "id": "REQ-2024-039",
+      "title": "Finance Manager",
+      "department": "Finance",
+      "location": "Bishoftu, ET",
+      "status": "Closed",
+      "applicants": 86,
+      "newApplicants": 0,
+      "isFilled": true,
+      "datePosted": "Sept 28, 2023"
+    },
+    {
+      "id": "REQ-2024-041",
+      "title": "Legal Counsel",
+      "department": "Legal & Compliance",
+      "location": "Addis Ababa, ET",
+      "status": "Open",
+      "applicants": 19,
+      "newApplicants": 0,
+      "datePosted": "Oct 05, 2023"
+    }
+  ]
+}
