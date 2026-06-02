@@ -10,9 +10,8 @@ import { Hourglass, FileText, TrendingUp } from 'lucide-react';
 
 export default function EmployeeDirectory() {
   const dispatch = useDispatch();
-  const { list: employees, status } = useSelector((state) => state.employees);
+  const { list: employees, totalCount, currentPage, status } = useSelector((state) => state.employees);
   
-  const [page, setPage] = useState(1);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const form = useForm({
@@ -32,10 +31,8 @@ export default function EmployeeDirectory() {
   });
 
   useEffect(() => {
-    if (status === 'idle') {
-      dispatch(fetchEmployees());
-    }
-  }, [status, dispatch]);
+    dispatch(fetchEmployees({ page: currentPage, pageSize: 5 }));
+  }, [currentPage, dispatch]);
 
   const handleSubmit = async (values) => {
     try {
@@ -163,7 +160,7 @@ export default function EmployeeDirectory() {
               <IconUsers size={20} />
             </ThemeIcon>
           </Group>
-          <Title order={3}>{employees.length}</Title>
+        <Title order={3}>{totalCount}</Title>
           <Group gap={4} mt="sm">
             <TrendingUp size={14} className="text-emerald-600" />
             <Text size="xs" fw={600} c="green">+12% from last month</Text>
@@ -221,9 +218,9 @@ export default function EmployeeDirectory() {
         columns={columns}
         data={employees}
         rowKey={(row) => row.id}
-        page={page}
-        onPageChange={setPage}
-        totalCount={employees.length}
+        page={currentPage}
+        onPageChange={(p) => dispatch({ type: 'employees/setPage', payload: p })}
+        totalCount={totalCount}
         pageSize={5}
         isLoading={status === 'loading'}
       />

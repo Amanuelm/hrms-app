@@ -1,30 +1,18 @@
-import React, { useState } from 'react';
+import React, { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { Title, Text, Button, Card, Badge, Group, Avatar, ThemeIcon, ActionIcon, Progress } from '@mantine/core';
+import { fetchLeaves, setPage } from '../store/slices/leaveSlice';
 import DataTable from '../components/DataTable';
 import { IconPlus, IconEye, IconCheck, IconX, IconUsers } from '../components/Icons';
 import { CalendarDays, Baby, Cross } from 'lucide-react';
 
-const approvalData = [
-  {
-    id: 1,
-    employee: { name: 'Abebe Kebede', role: 'Software Engineer', initials: 'AK', color: 'blue' },
-    type: 'Annual',
-    dates: 'Aug 12 - Aug 15',
-    duration: '4 Days',
-    status: 'Pending'
-  },
-  {
-    id: 2,
-    employee: { name: 'Marta Tadesse', role: 'HR Officer', initials: 'MT', color: 'teal' },
-    type: 'Sick',
-    dates: 'Jul 28 - Jul 29',
-    duration: '2 Days',
-    status: 'Approved'
-  }
-];
-
 export default function LeaveManagement() {
-  const [page, setPage] = useState(1);
+  const dispatch = useDispatch();
+  const { list: approvalData, totalCount, currentPage, status } = useSelector((state) => state.leave);
+
+  useEffect(() => {
+    dispatch(fetchLeaves({ page: currentPage, pageSize: 10 }));
+  }, [currentPage, dispatch]);
 
   const renderStatus = (status) => {
     if (status.toLowerCase() === 'pending') {
@@ -127,11 +115,11 @@ export default function LeaveManagement() {
             columns={columns}
             data={approvalData}
             rowKey={(row) => row.id}
-            page={page}
-            onPageChange={setPage}
-            totalCount={approvalData.length}
+            page={currentPage}
+            onPageChange={(p) => dispatch(setPage(p))}
+            totalCount={totalCount}
             pageSize={10}
-            isLoading={false}
+            isLoading={status === 'loading'}
           />
         </div>
 

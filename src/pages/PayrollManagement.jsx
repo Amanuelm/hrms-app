@@ -1,50 +1,19 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { Title, Text, Button, Card, Badge, Group, Select } from '@mantine/core';
+import { fetchPayroll, setPage } from '../store/slices/payrollSlice';
 import DataTable from '../components/DataTable';
 import { IconDownload, IconArrowRight, IconTrendingDown, IconShieldCheck, IconNotes, IconCurrencyDollar } from '../components/Icons';
 
-const payrollData = [
-  {
-    id: 'WIN-042',
-    name: 'Abebe Bikila',
-    department: 'Logistics',
-    grossPay: 'ETB 45,000.00',
-    deductions: '- ETB 8,420.00',
-    netPay: 'ETB 36,580.00',
-    initials: 'AB',
-  },
-  {
-    id: 'WIN-001',
-    name: 'Marta Desalegn',
-    department: 'Human Resources',
-    grossPay: 'ETB 62,000.00',
-    deductions: '- ETB 14,850.00',
-    netPay: 'ETB 47,150.00',
-    initials: 'MD',
-  },
-  {
-    id: 'WIN-012',
-    name: 'Tadesse Kassaye',
-    department: 'Operations',
-    grossPay: 'ETB 38,500.00',
-    deductions: '- ETB 6,120.00',
-    netPay: 'ETB 32,380.00',
-    initials: 'TK',
-  },
-  {
-    id: 'WIN-088',
-    name: 'Selam Molla',
-    department: 'Finance',
-    grossPay: 'ETB 55,000.00',
-    deductions: '- ETB 11,200.00',
-    netPay: 'ETB 43,800.00',
-    initials: 'SM',
-  }
-];
-
 export default function PayrollManagement() {
-  const [page, setPage] = useState(1);
+  const dispatch = useDispatch();
+  const { list: payrollData, totalCount, currentPage, status } = useSelector((state) => state.payroll);
+  
   const [processingId, setProcessingId] = useState(null);
+
+  useEffect(() => {
+    dispatch(fetchPayroll({ page: currentPage, pageSize: 5 }));
+  }, [currentPage, dispatch]);
 
   const handleGeneratePayslip = (id) => {
     setProcessingId(id);
@@ -161,11 +130,11 @@ export default function PayrollManagement() {
         columns={columns}
         data={payrollData}
         rowKey={(row) => row.id}
-        page={page}
-        onPageChange={setPage}
-        totalCount={142}
+        page={currentPage}
+        onPageChange={(p) => dispatch(setPage(p))}
+        totalCount={totalCount}
         pageSize={5}
-        isLoading={false}
+        isLoading={status === 'loading'}
       />
     </div>
   );

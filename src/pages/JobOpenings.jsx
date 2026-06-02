@@ -10,9 +10,8 @@ import { TrendingUp, Clock, Briefcase, MoreVertical } from 'lucide-react';
 
 export default function JobOpenings() {
   const dispatch = useDispatch();
-  const { list: jobs, status } = useSelector((state) => state.jobs);
+  const { list: jobs, totalCount, currentPage, status } = useSelector((state) => state.jobs);
   
-  const [page, setPage] = useState(1);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const form = useForm({
@@ -30,10 +29,8 @@ export default function JobOpenings() {
   });
 
   useEffect(() => {
-    if (status === 'idle') {
-      dispatch(fetchJobs());
-    }
-  }, [status, dispatch]);
+    dispatch(fetchJobs({ page: currentPage, pageSize: 10 }));
+  }, [currentPage, dispatch]);
 
   const handleSubmit = async (values) => {
     try {
@@ -224,9 +221,9 @@ export default function JobOpenings() {
         columns={columns}
         data={jobs}
         rowKey={(row) => row.id}
-        page={page}
-        onPageChange={setPage}
-        totalCount={jobs.length}
+        page={currentPage}
+        onPageChange={(p) => dispatch({ type: 'jobs/setPage', payload: p })}
+        totalCount={totalCount}
         pageSize={10}
         isLoading={status === 'loading'}
       />

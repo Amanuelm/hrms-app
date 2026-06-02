@@ -98,5 +98,118 @@
       "newApplicants": 0,
       "datePosted": "Oct 05, 2023"
     }
+  ],
+  "attendance": [
+    { "id": 1, "name": "Abebe Kebede", "dept": "HR", "date": "Oct 24, 2023", "checkIn": "08:15 AM", "checkOut": "05:00 PM", "status": "Present", "duration": "8h 45m", "initials": "AK", "color": "blue" },
+    { "id": 2, "name": "Selamawit Mesfin", "dept": "Finance", "date": "Oct 24, 2023", "checkIn": "09:30 AM", "checkOut": "06:00 PM", "status": "Late", "duration": "8h 30m", "initials": "SM", "color": "teal" },
+    { "id": 3, "name": "Dawit Alemu", "dept": "Legal", "date": "Oct 24, 2023", "checkIn": "08:00 AM", "checkOut": "04:00 PM", "status": "Early Leave", "duration": "8h 00m", "initials": "DA", "color": "indigo" },
+    { "id": 4, "name": "Hirut Gebre", "dept": "Operations", "date": "Oct 24, 2023", "checkIn": "-", "checkOut": "-", "status": "Absent", "duration": "-", "initials": "HG", "color": "red" },
+    { "id": 5, "name": "Yared Tesfaye", "dept": "Engineering", "date": "Oct 24, 2023", "checkIn": "08:05 AM", "checkOut": "05:30 PM", "status": "Present", "duration": "9h 25m", "initials": "YT", "color": "green" }
+  ],
+  "leave": [
+    {
+      "id": 1,
+      "employee": { "name": "Abebe Kebede", "role": "Software Engineer", "initials": "AK", "color": "blue" },
+      "type": "Annual",
+      "dates": "Aug 12 - Aug 15",
+      "duration": "4 Days",
+      "status": "Pending"
+    },
+    {
+      "id": 2,
+      "employee": { "name": "Marta Tadesse", "role": "HR Officer", "initials": "MT", "color": "teal" },
+      "type": "Sick",
+      "dates": "Jul 28 - Jul 29",
+      "duration": "2 Days",
+      "status": "Approved"
+    }
+  ],
+  "payroll": [
+    {
+      "id": "WIN-042",
+      "name": "Abebe Bikila",
+      "department": "Logistics",
+      "grossPay": "ETB 45,000.00",
+      "deductions": "- ETB 8,420.00",
+      "netPay": "ETB 36,580.00",
+      "initials": "AB"
+    },
+    {
+      "id": "WIN-001",
+      "name": "Marta Desalegn",
+      "department": "Human Resources",
+      "grossPay": "ETB 62,000.00",
+      "deductions": "- ETB 14,850.00",
+      "netPay": "ETB 47,150.00",
+      "initials": "MD"
+    },
+    {
+      "id": "WIN-012",
+      "name": "Tadesse Kassaye",
+      "department": "Operations",
+      "grossPay": "ETB 38,500.00",
+      "deductions": "- ETB 6,120.00",
+      "netPay": "ETB 32,380.00",
+      "initials": "TK"
+    },
+    {
+      "id": "WIN-088",
+      "name": "Selam Molla",
+      "department": "Finance",
+      "grossPay": "ETB 55,000.00",
+      "deductions": "- ETB 11,200.00",
+      "netPay": "ETB 43,800.00",
+      "initials": "SM"
+    }
+  ],
+  "onboarding": [
+    {
+      "id": 1,
+      "name": "Selamawit Mesfin",
+      "role": "Senior Accountant",
+      "dept": "Finance",
+      "joinDate": "Oct 12, 2023",
+      "progress": 75,
+      "status": "Complete",
+      "initials": "SM",
+      "isAlert": false,
+      "color": "blue"
+    },
+    {
+      "id": 2,
+      "name": "Yared Tesfaye",
+      "role": "Software Engineer",
+      "dept": "Engineering",
+      "joinDate": "Oct 15, 2023",
+      "progress": 25,
+      "status": "Contract Missing",
+      "initials": "YT",
+      "isAlert": true,
+      "color": "teal"
+    },
+    {
+      "id": 3,
+      "name": "Hirut Gebre",
+      "role": "HR Assistant",
+      "dept": "Operations",
+      "joinDate": "Oct 18, 2023",
+      "progress": 90,
+      "status": "Complete",
+      "initials": "HG",
+      "isAlert": false,
+      "color": "indigo"
+    },
+    {
+      "id": 4,
+      "name": "Dawit Alemu",
+      "role": "Legal Counsel",
+      "dept": "Legal",
+      "joinDate": "Oct 20, 2023",
+      "progress": 45,
+      "status": "Complete",
+      "initials": "DA",
+      "isAlert": false,
+      "color": "grape"
+    }
   ]
 }

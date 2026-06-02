@@ -1,19 +1,18 @@
-import React, { useState } from 'react';
+import React, { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { Title, Text, Button, Card, Badge, Group, Avatar, ThemeIcon, Select, ActionIcon } from '@mantine/core';
+import { fetchAttendance, setPage } from '../store/slices/attendanceSlice';
 import DataTable from '../components/DataTable';
 import { IconDownload, IconCheck, IconUsers, IconFilter } from '../components/Icons';
 import { Clock, UserX, TimerReset, Fingerprint } from 'lucide-react';
 
-const attendanceData = [
-  { id: 1, name: 'Abebe Kebede', dept: 'HR', date: 'Oct 24, 2023', checkIn: '08:15 AM', checkOut: '05:00 PM', status: 'Present', duration: '8h 45m', initials: 'AK', color: 'blue' },
-  { id: 2, name: 'Selamawit Mesfin', dept: 'Finance', date: 'Oct 24, 2023', checkIn: '09:30 AM', checkOut: '06:00 PM', status: 'Late', duration: '8h 30m', initials: 'SM', color: 'teal' },
-  { id: 3, name: 'Dawit Alemu', dept: 'Legal', date: 'Oct 24, 2023', checkIn: '08:00 AM', checkOut: '04:00 PM', status: 'Early Leave', duration: '8h 00m', initials: 'DA', color: 'indigo' },
-  { id: 4, name: 'Hirut Gebre', dept: 'Operations', date: 'Oct 24, 2023', checkIn: '-', checkOut: '-', status: 'Absent', duration: '-', initials: 'HG', color: 'red' },
-  { id: 5, name: 'Yared Tesfaye', dept: 'Engineering', date: 'Oct 24, 2023', checkIn: '08:05 AM', checkOut: '05:30 PM', status: 'Present', duration: '9h 25m', initials: 'YT', color: 'green' },
-];
-
 export default function Attendance() {
-  const [page, setPage] = useState(1);
+  const dispatch = useDispatch();
+  const { list: attendanceData, totalCount, currentPage, status } = useSelector((state) => state.attendance);
+
+  useEffect(() => {
+    dispatch(fetchAttendance({ page: currentPage, pageSize: 10 }));
+  }, [currentPage, dispatch]);
 
   const getStatusColor = (status) => {
     switch(status) {
@@ -130,11 +129,11 @@ export default function Attendance() {
             columns={columns}
             data={attendanceData}
             rowKey={(row) => row.id}
-            page={page}
-            onPageChange={setPage}
-            totalCount={attendanceData.length}
+            page={currentPage}
+            onPageChange={(p) => dispatch(setPage(p))}
+            totalCount={totalCount}
             pageSize={10}
-            isLoading={false}
+            isLoading={status === 'loading'}
           />
         </div>
 

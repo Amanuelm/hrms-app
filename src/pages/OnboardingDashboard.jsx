@@ -1,62 +1,18 @@
-import React, { useState } from 'react';
+import React, { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { Title, Text, Button, Card, Badge, Group, Avatar, ThemeIcon, Progress, ActionIcon } from '@mantine/core';
+import { fetchOnboarding, setPage } from '../store/slices/onboardingSlice';
 import DataTable from '../components/DataTable';
 import { IconFilter, IconDownload, IconUserPlus, IconCheck, IconAlertCircle } from '../components/Icons';
 import { FileWarning, Timer, FileText, FolderOpen, Laptop, GraduationCap, Gavel } from 'lucide-react';
 
-const newHires = [
-  {
-    id: 1,
-    name: 'Selamawit Mesfin',
-    role: 'Senior Accountant',
-    dept: 'Finance',
-    joinDate: 'Oct 12, 2023',
-    progress: 75,
-    status: 'Complete',
-    initials: 'SM',
-    isAlert: false,
-    color: 'blue'
-  },
-  {
-    id: 2,
-    name: 'Yared Tesfaye',
-    role: 'Software Engineer',
-    dept: 'Engineering',
-    joinDate: 'Oct 15, 2023',
-    progress: 25,
-    status: 'Contract Missing',
-    initials: 'YT',
-    isAlert: true,
-    color: 'teal'
-  },
-  {
-    id: 3,
-    name: 'Hirut Gebre',
-    role: 'HR Assistant',
-    dept: 'Operations',
-    joinDate: 'Oct 18, 2023',
-    progress: 90,
-    status: 'Complete',
-    initials: 'HG',
-    isAlert: false,
-    color: 'indigo'
-  },
-  {
-    id: 4,
-    name: 'Dawit Alemu',
-    role: 'Legal Counsel',
-    dept: 'Legal',
-    joinDate: 'Oct 20, 2023',
-    progress: 45,
-    status: 'Complete',
-    initials: 'DA',
-    isAlert: false,
-    color: 'grape'
-  }
-];
-
 export default function OnboardingDashboard() {
-  const [page, setPage] = useState(1);
+  const dispatch = useDispatch();
+  const { list: newHires, totalCount, currentPage, status } = useSelector((state) => state.onboarding);
+
+  useEffect(() => {
+    dispatch(fetchOnboarding({ page: currentPage, pageSize: 10 }));
+  }, [currentPage, dispatch]);
 
   const columns = [
     {
@@ -183,11 +139,11 @@ export default function OnboardingDashboard() {
             columns={columns}
             data={newHires}
             rowKey={(row) => row.id}
-            page={page}
-            onPageChange={setPage}
-            totalCount={newHires.length}
+            page={currentPage}
+            onPageChange={(p) => dispatch(setPage(p))}
+            totalCount={totalCount}
             pageSize={10}
-            isLoading={false}
+            isLoading={status === 'loading'}
           />
           
           <Button variant="default" fullWidth mt="md">
